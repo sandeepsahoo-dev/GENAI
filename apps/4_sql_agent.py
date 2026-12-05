@@ -6,6 +6,7 @@ from langchain_community.utilities import SQLDatabase
 from langchain_community.agent_toolkits import SQLDatabaseToolkit
 from langchain.checkpoint.memory import InMemorySaver
 from langchain.agents import create_agent
+from streamlit import st
 
 
 db=SQLDatabase.from_uri("sqlite:///my_tasks.db")
@@ -24,7 +25,7 @@ created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 model=ChatGroq(model="openai/gpt-oss-20b")
 toolkit=SQLDatabaseToolkit(db=db,llm=model)
 tools=toolkit.get_tools()
-memory=InMemorySaver()
+
 
 
 
@@ -42,22 +43,33 @@ UPDATE: UPDATE tasks SET status=? WHERE id=? OR title=?
 DELETE: DELETE FROM tasks WHERE id=? OR title=?
 Table schema: id, title, description, status (pending/progress/completed), created_at.
 """
-
-agent=create_agent(
+@st.cache_resourse
+def get_agent():
+    agent=create_agent(
     model=model,
     tools=tools,
-    checkpointer=memory,
+    checkpointer=InMemorySaver(),
     system_prompt=system_prompt
-)
+      )
+    return agent
 
+    
+agent=get_agent()
 
-while True:
-    query=input('user:')
-    response=agent.invoke(
-        {"message":[{"role":"user","content":query}]},
-        {"configurable":{"thread_id":"1"}}
-    )
-    result=response["message"][-1].content
-    print("ai",result)
+st.subheader("taskbot")
 
-print("DB table created success")
+prompt=st.chat_input("ask me manage ur tasks")
+
+if prompt:
+    st.chat_message("User").markdown(prompt)
+     with st.chat_message('ai'):
+       with st.spiner('ai Processing'):
+         response=agent.invoke(
+         {"message":[{"role":"user","content":query}]},
+         {"configurable":{"thread_id":"1"}}
+          )
+       result=response["message"][-1].content
+       st.markdown(result)
+       print("ai",result)
+
+       
