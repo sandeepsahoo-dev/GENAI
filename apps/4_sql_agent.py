@@ -57,19 +57,26 @@ def get_agent():
 agent=get_agent()
 
 st.subheader("taskbot")
+if "messages" not in st.session_state:
+    st.session_state.messages=[]
 
+
+for message in st.session_state.messages:
+ st.chat_message(message["role"]).markdown(message["content"])
+   
 prompt=st.chat_input("ask me manage ur tasks")
-
 if prompt:
     st.chat_message("User").markdown(prompt)
-     with st.chat_message('ai'):
-       with st.spiner('ai Processing'):
-         response=agent.invoke(
-         {"message":[{"role":"user","content":query}]},
-         {"configurable":{"thread_id":"1"}}
-          )
-       result=response["message"][-1].content
-       st.markdown(result)
-       print("ai",result)
+    st.session_state.messages.append({"role":"user","content":prompt})
+      with st.chat_message('ai'):
+        with st.spiner('ai Processing'):
+          response=agent.invoke(
+           {"message":[{"role":"user","content":query}]},
+           {"configurable":{"thread_id":"1"}}
+            )
+             result=response["message"][-1].content
+             st.markdown(result)
+             st.session_state.messages.append({"role":"Ai","content":result})
+             print("ai",result)
 
        
