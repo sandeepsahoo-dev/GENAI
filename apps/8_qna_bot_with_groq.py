@@ -44,14 +44,11 @@ response=agent.stream(
      stream_mode="message"
      )
 
-ai_container=st.chat_message("ai")
-with ai_container:
-  space=st.empty()
-  message=""
-  for chunk in response:
-    message=message+chunk[0].content
-    space.write(message)
-
-
-    st.session_state.history.append({"role":"AI", "content":answer},)
-
+  ai_container=st.chat_message("ai")
+  with ai_container:
+   space=st.empty()
+   message=""
+   for chunk in response:
+     message=message+chunk[0].content
+     space.write(message)
+     st.session_state.history.append({"role":"AI", "content":answer},)
