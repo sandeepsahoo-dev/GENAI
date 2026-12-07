@@ -8,3 +8,4 @@
     langgraph.checkpoint
     streamlit
     langchain-text-splitters
+    langchain-community pypdf
