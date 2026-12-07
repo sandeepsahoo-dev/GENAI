@@ -62,7 +62,7 @@ if "messages" not in st.session_state:
 
 
 for message in st.session_state.messages:
- st.chat_message(message["role"]).markdown(message["content"])
+ st.chat_message(message["role"]).markdown(message["content"] )
    
 prompt=st.chat_input("ask me manage ur tasks")
 if prompt:

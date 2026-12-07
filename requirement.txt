@@ -1,9 +1,10 @@
-langchain-community
-langchain-openai
-dotenv
-langchain
-langchain-google-genai
-langchain_groq
-langgraph
-langgraph.checkpoint
-streamlit
+    langchain-community
+    langchain-openai
+    dotenv
+    langchain
+    langchain-google-genai
+    langchian-groq
+    langgraph
+    langgraph.checkpoint
+    streamlit
+    langchain-text-splitters
