@@ -13,3 +13,6 @@
     ipython
     pydantic
     langgraph
+    pydantic
+    langchain-huggingface 
+    sentence-transformers
